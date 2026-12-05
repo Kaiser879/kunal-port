@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" fill="none">
+  <defs>
+    <path id="line" d="M-120 282C92 392 151 100 343 157S536 604 729 444 917 34 1090 94s144 135 250 42"/>
+    <g id="bundle" stroke="#000" stroke-width="2.4">
+      <use href="#line"/>
+      <use href="#line" y="7"/>
+      <use href="#line" y="14"/>
+      <use href="#line" y="21"/>
+    </g>
+  </defs>
+  <use href="#bundle"/>
+  <use href="#bundle" y="28"/>
+  <use href="#bundle" y="56"/>
+  <g stroke="#000" stroke-width="1.5">
+    <circle cx="351" cy="165" r="13"/>
+    <circle cx="351" cy="165" r="4"/>
+    <path d="M144 512h18m-9-9v18m875-176h18m-9-9v18"/>
+    <path d="M-40 602C218 654 293 394 477 461s311 195 550 24 258-142 316-90" stroke-dasharray="3 11"/>
+  </g>
+</svg>

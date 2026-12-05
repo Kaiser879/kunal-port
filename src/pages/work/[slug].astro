@@ -34,13 +34,13 @@ const toId = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').
 >
   <div class="folio-page">
     <SiteHeader />
-    <main id="top" class="case-study page-inner" tabindex="-1">
+    <main id="top" class="case-study" tabindex="-1">
       <nav class="case-breadcrumb" aria-label="Breadcrumb">
         <a href={`/#${project.slug}`}><span aria-hidden="true">←</span> Selected work</a>
         <span aria-current="page">{project.title}</span>
       </nav>
 
-      <header class="case-hero">
+      <header class="case-hero signal-band">
         <div class="case-hero-topline">
           <p class="eyebrow zine-label">BUILD NOTES</p>
           <p>{sequence}</p>

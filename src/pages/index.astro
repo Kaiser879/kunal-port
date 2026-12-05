@@ -45,12 +45,14 @@ import { achievements } from '../content/achievements';
         </div>
       </section>
 
-      <section id="work" class="work-section page-inner" aria-labelledby="work-title" tabindex="-1">
-        <header class="section-heading">
-          <p class="eyebrow zine-label">THE BUILD LOG</p>
-          <h2 id="work-title">The problems <span>come first.</span></h2>
+      <section id="work" class="work-section" aria-labelledby="work-title" tabindex="-1">
+        <header class="work-cover signal-band">
+          <div class="page-inner section-heading">
+            <p class="eyebrow zine-label">THE BUILD LOG</p>
+            <h2 id="work-title">The problems <span>come first.</span></h2>
+          </div>
         </header>
-        <div class="projects">
+        <div class="projects page-inner">
           {projects.map((project, index) => <ProjectShowcase project={project} index={index} />)}
         </div>
       </section>
@@ -73,7 +75,7 @@ import { achievements } from '../content/achievements';
         </ul>
       </section>
 
-      <section class="interests-section page-inner" aria-labelledby="interests-title">
+      <section class="interests-section" aria-labelledby="interests-title">
         <header class="section-heading">
           <p class="eyebrow zine-label">CURRENT CURIOSITIES</p>
           <h2 id="interests-title">Tabs I leave open.</h2>
@@ -98,7 +100,7 @@ import { achievements } from '../content/achievements';
         </figure>
       </section>
 
-      <section id="contact" class="contact-section" aria-labelledby="contact-title" tabindex="-1">
+      <section id="contact" class="contact-section signal-band" aria-labelledby="contact-title" tabindex="-1">
         <div class="page-inner">
           <p class="eyebrow zine-label">INBOX <span aria-hidden="true">↗</span></p>
           <div class="contact-row">
