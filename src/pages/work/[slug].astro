@@ -34,9 +34,9 @@ const toId = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').
 >
   <div class="folio-page">
     <SiteHeader />
-    <main id="top" class="case-study page-inner">
+    <main id="top" class="case-study page-inner" tabindex="-1">
       <nav class="case-breadcrumb" aria-label="Breadcrumb">
-        <a href="/#work"><span aria-hidden="true">←</span> Selected work</a>
+        <a href={`/#${project.slug}`}><span aria-hidden="true">←</span> Selected work</a>
         <span aria-current="page">{project.title}</span>
       </nav>
 
