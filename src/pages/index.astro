@@ -12,20 +12,23 @@ import { achievements } from '../content/achievements';
     <main id="top" tabindex="-1">
       <section class="intro page-inner" aria-labelledby="intro-title">
         <div class="intro-topline">
-          <p class="eyebrow"><span class="registration-mark" aria-hidden="true">✳</span> SOFTWARE PORTFOLIO</p>
+          <p class="eyebrow intro-sticker"><span aria-hidden="true">✳</span> ODD JOBS IN SOFTWARE</p>
           <p class="eyebrow">MUMBAI, INDIA</p>
         </div>
         <div class="intro-layout">
           <div class="intro-copy">
             <h1 id="intro-title">Kunal <span class="intro-surname">Wagh<span>.</span></span></h1>
             <p class="intro-role">Software developer &amp; CSE student</p>
-            <p class="intro-deck">I build tools for finding files by what’s inside them, managing Bluetooth on Linux, and discovering what’s streaming in India.</p>
-            <a class="intro-link" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+            <p class="intro-deck">A lost PDF. A fussy Bluetooth device. Something to watch tonight. I make software for problems that specific.</p>
+            <a class="intro-link" href="#work">See what I built <span aria-hidden="true">↓</span></a>
           </div>
           <nav class="project-index-panel" aria-labelledby="project-index-title">
+            <svg class="index-doodle" viewBox="0 0 128 80" fill="none" aria-hidden="true">
+              <path d="M3 72C26 68 43 42 39 27c-5-20-26 0-13 12 14 12 50-15 92-25m-22-9 23 9-13 19" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
             <div class="project-index-heading">
-              <p class="eyebrow" id="project-index-title">PROJECT INDEX</p>
-              <span aria-hidden="true">+</span>
+              <p class="eyebrow" id="project-index-title">PICK A PROJECT</p>
+              <span aria-hidden="true">✳</span>
             </div>
             <ol>
               {projects.map((project, index) => (
@@ -44,9 +47,8 @@ import { achievements } from '../content/achievements';
 
       <section id="work" class="work-section page-inner" aria-labelledby="work-title" tabindex="-1">
         <header class="section-heading">
-          <p class="eyebrow"><span>01</span> PROJECTS</p>
-          <h2 id="work-title">Selected work</h2>
-          <p>What I built and how it works.</p>
+          <p class="eyebrow zine-label">THE BUILD LOG</p>
+          <h2 id="work-title">The problems <span>come first.</span></h2>
         </header>
         <div class="projects">
           {projects.map((project, index) => <ProjectShowcase project={project} index={index} />)}
@@ -55,8 +57,8 @@ import { achievements } from '../content/achievements';
 
       <section id="achievements" class="recognition-section page-inner" aria-labelledby="recognition-title" tabindex="-1">
         <header class="section-heading">
-          <p class="eyebrow"><span>02</span> RECOGNITION</p>
-          <h2 id="recognition-title">{achievements.length === 1 ? 'Competition win' : 'Competition wins'}</h2>
+          <p class="eyebrow zine-label">COMPETITIONS</p>
+          <h2 id="recognition-title">The trophy shelf.</h2>
         </header>
         <ul class="achievement-list">
           {achievements.map((achievement) => (
@@ -73,20 +75,20 @@ import { achievements } from '../content/achievements';
 
       <section class="interests-section page-inner" aria-labelledby="interests-title">
         <header class="section-heading">
-          <p class="eyebrow"><span>03</span> CURRENT CURIOSITIES</p>
-          <h2 id="interests-title">What I’m exploring</h2>
+          <p class="eyebrow zine-label">CURRENT CURIOSITIES</p>
+          <h2 id="interests-title">Tabs I leave open.</h2>
         </header>
         <ul class="interest-list">
-          <li><span>01</span><strong>DevOps and Linux systems</strong><p>How software behaves beneath the interface and the systems that run it.</p></li>
-          <li><span>02</span><strong>Local-first search</strong><p>Indexing, ranking, and making results explain themselves.</p></li>
-          <li><span>03</span><strong>AI</strong><p>Exploring practical ways to make software more useful.</p></li>
+          <li><span aria-hidden="true">/01</span><strong>DevOps and Linux systems</strong><p>What happens between shipping an app and keeping it running?</p></li>
+          <li><span aria-hidden="true">/02</span><strong>Local-first search</strong><p>How can a search result show why it matched?</p></li>
+          <li><span aria-hidden="true">/03</span><strong>AI</strong><p>Where can AI help with a task people already do?</p></li>
         </ul>
       </section>
 
       <section id="about" class="about-section page-inner" aria-labelledby="about-title" tabindex="-1">
-        <p class="eyebrow"><span>04</span> ABOUT</p>
+        <p class="eyebrow zine-label">OFF THE TERMINAL</p>
         <div class="about-copy">
-          <h2 id="about-title">About me</h2>
+          <h2 id="about-title">Hi, I’m Kunal.</h2>
           <p>I’m a first-year CSE (AI &amp; ML) student at MIT Mumbai. I’m interested in how software behaves under the hood and what makes it easier to use.</p>
           <p>I pay attention to how software handles everyday failures, like a search with no results or a dropped Bluetooth connection.</p>
         </div>
@@ -98,9 +100,9 @@ import { achievements } from '../content/achievements';
 
       <section id="contact" class="contact-section" aria-labelledby="contact-title" tabindex="-1">
         <div class="page-inner">
-          <p class="eyebrow"><span>05</span> CONTACT</p>
+          <p class="eyebrow zine-label">INBOX <span aria-hidden="true">↗</span></p>
           <div class="contact-row">
-            <h2 id="contact-title">Get in touch.</h2>
+            <h2 id="contact-title">Send a signal.</h2>
             <div class="contact-links">
               <div class="email-actions">
                 <a class="contact-link" href="mailto:kunalwagh916@gmail.com">

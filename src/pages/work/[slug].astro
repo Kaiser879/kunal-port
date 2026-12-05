@@ -42,7 +42,7 @@ const toId = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').
 
       <header class="case-hero">
         <div class="case-hero-topline">
-          <p class="eyebrow"><span>PROJECT CASE STUDY</span></p>
+          <p class="eyebrow zine-label">BUILD NOTES</p>
           <p>{sequence}</p>
         </div>
         <h1>{project.title}<span>.</span></h1>
@@ -71,7 +71,7 @@ const toId = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').
       </header>
 
       <figure class="case-flow" aria-label={`Simplified system flow for ${project.title}`}>
-        <p class="detail-label">SYSTEM OVERVIEW</p>
+        <p class="detail-label">HOW THE PARTS TALK</p>
         <div class="case-flow-row">
           {study.flow.map((step, stepIndex) => (
             <>
@@ -87,7 +87,7 @@ const toId = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').
       </figure>
 
       <section class="case-challenge" aria-labelledby="case-challenge-title">
-        <p class="eyebrow"><span>THE CHALLENGE</span></p>
+        <p class="eyebrow"><span>THE SNAG</span></p>
         <div>
           <h2 id="case-challenge-title">{study.challenge.title}</h2>
           {study.challenge.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
@@ -115,8 +115,8 @@ const toId = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').
       })}
 
       <section class="case-results" aria-labelledby="case-results-title">
-        <p class="eyebrow"><span>OUTCOMES</span></p>
-        <h2 id="case-results-title">What the build demonstrates</h2>
+        <p class="eyebrow zine-label">OUTCOMES</p>
+        <h2 id="case-results-title">What came out of it.</h2>
         <div class="case-outcome-grid">
           {study.outcomes.map((outcome) => (
             <div class="case-outcome">
@@ -128,9 +128,9 @@ const toId = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').
       </section>
 
       <section class="case-validation" aria-labelledby="case-validation-title">
-        <p class="eyebrow"><span>VALIDATION &amp; SCOPE</span></p>
+        <p class="eyebrow"><span>TEST NOTES</span></p>
         <div>
-          <h2 id="case-validation-title">What’s verified, and what remains.</h2>
+          <h2 id="case-validation-title">What I could verify.</h2>
           <ul>{study.validation.map((item) => <li>{item}</li>)}</ul>
         </div>
       </section>

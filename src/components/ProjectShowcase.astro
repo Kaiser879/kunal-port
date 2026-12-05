@@ -7,8 +7,8 @@ const titleId = `${project.slug}-title`;
 
 <article class="project" id={project.slug} aria-labelledby={titleId} tabindex="-1">
   <header class="project-heading">
-    <p class="eyebrow"><span aria-hidden="true">[{String(index + 1).padStart(2, '0')}]</span> SOLO PROJECT</p>
-    <h3 id={titleId}>{project.title}</h3>
+    <p class="project-label" id={titleId}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{project.title}</p>
+    <h3>{project.question}</h3>
     <p class="project-summary">{project.summary}</p>
   </header>
 
@@ -57,7 +57,7 @@ const titleId = `${project.slug}-title`;
 
   <div class="project-details">
     <p class="project-description">{project.description}</p>
-    <p class="implementation-note"><strong class="detail-label">ENGINEERING NOTE</strong>{project.implementationNote}</p>
+    <p class="implementation-note"><strong class="detail-label">UNDER THE HOOD</strong>{project.implementationNote}</p>
     <ul class="tags" aria-label="Technologies">
       {project.technologies.map((technology) => <li>{technology}</li>)}
     </ul>
@@ -84,18 +84,46 @@ const titleId = `${project.slug}-title`;
     padding-block: clamp(1.8rem, 4.4vw, 3.5rem);
     border-top: 1px solid var(--soft-rule);
   }
+  @media (min-width: 761px) {
+    .project:nth-child(even) {
+      grid-template: 'preview heading' auto 'preview details' 1fr / minmax(0, 1.12fr) minmax(0, 1fr);
+    }
+  }
   .project-heading { grid-area: heading; }
-  .project-heading .eyebrow { display: flex; gap: .7rem; color: var(--muted); }
+  .project-label {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    margin: 0;
+    padding: .25rem .65rem .25rem .4rem;
+    border: 1px solid var(--blue);
+    border-radius: .4rem;
+    color: var(--blue);
+    font-size: .85rem;
+    font-weight: 700;
+  }
+  .project-label span {
+    padding-right: .5rem;
+    border-right: 1px dashed currentColor;
+    font: .76rem/1.5 ui-monospace, monospace;
+  }
   .project-heading h3 {
-    margin: .6rem 0 .55rem;
-    font: clamp(2.1rem, 4.2vw, 3.9rem)/1.02 var(--display);
+    margin: .8rem 0 .6rem;
+    font: clamp(2.1rem, 4.4vw, 4rem)/1.02 var(--display);
     letter-spacing: -.065em;
-    text-wrap: wrap;
+    text-wrap: balance;
   }
   .project-summary { margin: 0; font-size: clamp(1.05rem, 1.7vw, 1.25rem); font-weight: 700; line-height: 1.45; }
   .project-details { grid-area: details; }
   .project-description { margin: 0 0 1.05rem; color: var(--muted); font-size: .98rem; }
-  .implementation-note { margin: 0 0 1.15rem; padding-left: .8rem; border-left: 2px solid var(--orange); font-size: .9rem; }
+  .implementation-note {
+    margin: 0 0 1.15rem;
+    padding: .65rem .85rem;
+    border-left: 3px solid var(--blue);
+    border-radius: 0 .45rem .45rem 0;
+    background: #eef1ff;
+    font-size: .9rem;
+  }
   .implementation-note strong { display: block; margin-bottom: .3rem; }
   .project-links { display: flex; flex-wrap: wrap; gap: 0 1.35rem; margin-top: .5rem; }
   .project-links a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-size: .88rem; font-weight: 700; }
@@ -117,6 +145,19 @@ const titleId = `${project.slug}-title`;
     border-color: var(--surface-edge-hover);
     box-shadow: 0 14px 34px rgb(66 43 29 / 16%);
   }
+  .project-preview::before {
+    position: absolute;
+    z-index: 1;
+    top: -.45rem;
+    left: 38%;
+    width: clamp(3.75rem, 16%, 6.25rem);
+    height: .85rem;
+    rotate: -4deg;
+    background: var(--acid);
+    content: '';
+    pointer-events: none;
+  }
+  .project:nth-child(even) .project-preview::before { rotate: 5deg; }
   .preview {
     margin: 0;
     border-radius: var(--surface-radius) var(--surface-radius) 0 0;
@@ -155,15 +196,16 @@ const titleId = `${project.slug}-title`;
 
   .binge-body {
     padding: clamp(1.15rem, 3vw, 2.45rem);
-    background-color: #e9edff;
-    background-image: radial-gradient(rgb(36 72 221 / 22%) 1px, transparent 1px);
+    background-color: var(--blue);
+    background-image: radial-gradient(rgb(255 254 250 / 20%) 1px, transparent 1px);
     background-size: 16px 16px;
+    color: var(--paper);
   }
-  .binge-body .eyebrow { color: var(--blue); }
+  .binge-body .eyebrow { color: var(--acid); }
   .binge-title { margin: .45rem 0 .8rem; font: clamp(2.15rem, 4.4vw, 4.1rem)/.92 var(--display); letter-spacing: -.07em; }
-  .binge-title span { color: var(--blue); }
+  .binge-title span { color: var(--acid); }
   .binge-options { display: flex; flex-wrap: wrap; gap: .4rem; }
-  .binge-options span { padding: .2rem .55rem; border: 1px solid var(--blue); border-radius: 999px; background: #e9edff; color: var(--blue); font-size: .73rem; font-weight: 700; }
+  .binge-options span { padding: .2rem .55rem; border: 1px solid var(--paper); border-radius: 999px; color: var(--paper); font-size: .73rem; font-weight: 700; }
 
   .preview-mem pre {
     min-height: 12rem;
@@ -176,7 +218,7 @@ const titleId = `${project.slug}-title`;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
-  .preview-mem pre span, .preview-mem mark { color: #ff986b; background: transparent; }
+  .preview-mem pre span, .preview-mem mark { color: var(--acid); background: transparent; }
 
   .system-flow {
     display: grid;
