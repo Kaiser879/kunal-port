@@ -9,60 +9,66 @@ import { achievements } from '../content/achievements';
 <BaseLayout title="Kunal Wagh — Software Developer" description="Kunal Wagh is a first-year CSE (AI & ML) student at MIT Mumbai building software across local search, Linux systems, and TV discovery.">
   <div class="folio-page">
     <SiteHeader home />
-    <main id="top">
+    <main id="top" tabindex="-1">
       <section class="intro page-inner" aria-labelledby="intro-title">
         <div class="intro-topline">
-          <p class="eyebrow"><span>SOFTWARE / SYSTEMS</span></p>
-          <p>INDEPENDENT DEVELOPER <span>[ 01 ]</span></p>
+          <p class="eyebrow"><span class="registration-mark" aria-hidden="true">✳</span> SOFTWARE PORTFOLIO</p>
+          <p class="eyebrow">MUMBAI, INDIA</p>
         </div>
-        <h1 id="intro-title">PORTFOLIO<span>.</span></h1>
-        <div class="intro-base">
-          <p class="intro-name">Kunal Wagh<span>First-year CSE (AI & ML)</span><span>MIT Mumbai · Mumbai</span></p>
-          <div>
-            <p class="intro-deck">I build useful software across local search, Linux systems, and TV discovery.</p>
-            <a class="intro-link" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
+        <div class="intro-layout">
+          <div class="intro-copy">
+            <h1 id="intro-title">Kunal <span class="intro-surname">Wagh<span>.</span></span></h1>
+            <p class="intro-role">Software developer &amp; CSE student</p>
+            <p class="intro-deck">I build tools for finding files by what’s inside them, managing Bluetooth on Linux, and discovering what’s streaming in India.</p>
+            <a class="intro-link" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
           </div>
+          <nav class="project-index-panel" aria-labelledby="project-index-title">
+            <div class="project-index-heading">
+              <p class="eyebrow" id="project-index-title">PROJECT INDEX</p>
+              <span aria-hidden="true">+</span>
+            </div>
+            <ol>
+              {projects.map((project, index) => (
+                <li>
+                  <a href={`#${project.slug}`}>
+                    <span class="project-index-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                    <strong>{project.title}</strong>
+                    <span class="project-index-arrow" aria-hidden="true">↘</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
         </div>
       </section>
 
-      <section id="work" class="work-section page-inner" aria-labelledby="work-title">
+      <section id="work" class="work-section page-inner" aria-labelledby="work-title" tabindex="-1">
         <header class="section-heading">
           <p class="eyebrow"><span>01</span> PROJECTS</p>
           <h2 id="work-title">Selected work</h2>
-          <p>Three solo projects, each built around a practical problem.</p>
+          <p>What I built and how it works.</p>
         </header>
-        <div
-          class="project-progress"
-          role="progressbar"
-          aria-label="Project sequence"
-          aria-valuemin="1"
-          aria-valuemax={projects.length}
-          aria-valuenow="1"
-          aria-valuetext={`Project 1 of ${projects.length}`}
-        >
-          <span class="project-progress-current">01</span>
-          <span class="project-progress-track" aria-hidden="true"><span class="project-progress-fill" style={`--progress-start: ${1 / projects.length}`}></span></span>
-          <span class="project-progress-total">{String(projects.length).padStart(2, '0')}</span>
-        </div>
         <div class="projects">
           {projects.map((project, index) => <ProjectShowcase project={project} index={index} />)}
         </div>
       </section>
 
-      <section id="achievements" class="recognition-section page-inner" aria-labelledby="recognition-title">
-        <p class="eyebrow"><span>02</span> RECOGNITION</p>
-        <div class="recognition-row">
-          <p class="recognition-count">{String(achievements.length).padStart(2, '0')}</p>
-          <div>
-            <h2 id="recognition-title">{achievements.length === 1 ? 'Competition win' : 'Competition wins'}</h2>
-            {achievements.map((achievement) => (
-              <div class="achievement-detail">
-                <p><strong>{achievement.result} · {achievement.competition}</strong></p>
+      <section id="achievements" class="recognition-section page-inner" aria-labelledby="recognition-title" tabindex="-1">
+        <header class="section-heading">
+          <p class="eyebrow"><span>02</span> RECOGNITION</p>
+          <h2 id="recognition-title">{achievements.length === 1 ? 'Competition win' : 'Competition wins'}</h2>
+        </header>
+        <ul class="achievement-list">
+          {achievements.map((achievement) => (
+            <li>
+              <span class="achievement-result">{achievement.result}</span>
+              <div>
+                <strong>{achievement.competition}</strong>
                 <p>{achievement.organizer} · Built <a href={achievement.projectUrl} target="_blank" rel="noreferrer">{achievement.project}</a></p>
               </div>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section class="interests-section page-inner" aria-labelledby="interests-title">
@@ -77,36 +83,38 @@ import { achievements } from '../content/achievements';
         </ul>
       </section>
 
-      <section id="about" class="about-section page-inner" aria-labelledby="about-title">
+      <section id="about" class="about-section page-inner" aria-labelledby="about-title" tabindex="-1">
         <p class="eyebrow"><span>04</span> ABOUT</p>
+        <div class="about-copy">
+          <h2 id="about-title">About me</h2>
+          <p>I’m a first-year CSE (AI &amp; ML) student at MIT Mumbai. I’m interested in how software behaves under the hood and what makes it easier to use.</p>
+          <p>I pay attention to how software handles everyday failures, like a search with no results or a dropped Bluetooth connection.</p>
+        </div>
         <figure class="about-photo">
-          <img src="/images/elliot-miku.png" width="512" height="512" alt="Kunal with a Hatsune Miku figure" loading="lazy" />
+          <img src="/images/elliot-miku.png" width="638" height="629" alt="Elliot in a black hoodie beside a Hatsune Miku figure" loading="lazy" />
           <figcaption>ELLIOT &amp; MIKU</figcaption>
         </figure>
-        <div class="about-copy">
-          <h2 id="about-title">I like making tricky things feel manageable.</h2>
-          <p>I’m a first-year CSE (AI & ML) student at MIT Mumbai. I build software around practical problems: finding a document by its contents, managing Bluetooth devices on Linux, and discovering what’s available to watch in India.</p>
-          <p>I care about the decisions behind the feature list: clear boundaries, useful fallbacks, and software that behaves predictably.</p>
-        </div>
       </section>
 
-      <section id="contact" class="contact-section page-inner" aria-labelledby="contact-title">
-        <p class="eyebrow"><span>05</span> CONTACT</p>
-        <div class="contact-row">
-          <h2 id="contact-title">Let’s talk about software.</h2>
-          <div class="contact-links">
-            <div class="email-actions">
-              <a class="contact-link" href="mailto:kunalwagh916@gmail.com">
-                kunalwagh916@gmail.com <span aria-hidden="true">↗</span>
+      <section id="contact" class="contact-section" aria-labelledby="contact-title" tabindex="-1">
+        <div class="page-inner">
+          <p class="eyebrow"><span>05</span> CONTACT</p>
+          <div class="contact-row">
+            <h2 id="contact-title">Get in touch.</h2>
+            <div class="contact-links">
+              <div class="email-actions">
+                <a class="contact-link" href="mailto:kunalwagh916@gmail.com">
+                  kunalwagh916@gmail.com <span aria-hidden="true">↗</span>
+                </a>
+                <button class="copy-email" type="button" data-copy-email="kunalwagh916@gmail.com" hidden>
+                  <span data-copy-label>Copy email</span>
+                </button>
+                <span class="visually-hidden" data-copy-status role="status"></span>
+              </div>
+              <a class="contact-link" href="https://github.com/Kaiser879" target="_blank" rel="noreferrer">
+                GitHub profile <span aria-hidden="true">↗</span>
               </a>
-              <button class="copy-email" type="button" data-copy-email="kunalwagh916@gmail.com">
-                <span data-copy-label>Copy email</span><span aria-hidden="true">▢</span>
-              </button>
-              <span class="visually-hidden" data-copy-status role="status" aria-live="polite" aria-atomic="true"></span>
             </div>
-            <a class="contact-link" href="https://github.com/Kaiser879" target="_blank" rel="noreferrer">
-              GitHub profile <span aria-hidden="true">↗</span>
-            </a>
           </div>
         </div>
       </section>
@@ -121,6 +129,5 @@ import { achievements } from '../content/achievements';
 </BaseLayout>
 
 <script>
-  import '../scripts/motion';
   import '../scripts/interactions';
 </script>
