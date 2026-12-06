@@ -1,0 +1,86 @@
+.case-page { padding-block: 1.5rem clamp(3rem, 8vw, 7rem); }
+.case-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1.2rem; color: var(--muted); font-size: .8rem; }
+.case-breadcrumb a { display: inline-flex; gap: .6rem; align-items: center; min-height: 44px; color: var(--ink); }
+.case-breadcrumb a span, .case-hero h1 > span { color: var(--accent); }
+.case-breadcrumb a:hover, .case-outline a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.case-breadcrumb-meta, .case-eyebrow, .case-label, .case-flow-label { color: var(--muted); font: .72rem/1.4 var(--font-mono); letter-spacing: .06em; }
+
+.case-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, .39fr);
+  align-items: end;
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(2.8rem, 7vw, 6.8rem) clamp(2.3rem, 5vw, 4.5rem);
+}
+.case-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 13% 3% auto auto;
+  width: min(33vw, 26rem);
+  aspect-ratio: 1;
+  border: 1px dashed #4d415b;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2rem #d6b0f609;
+  content: '';
+  pointer-events: none;
+}
+.case-hero h1 { margin: .72rem 0 1rem; max-width: 15ch; font-size: clamp(3rem, 7.9vw, 7rem); font-weight: 500; line-height: .98; letter-spacing: -.081em; overflow-wrap: anywhere; }
+.case-summary { max-width: 44ch; font-size: clamp(1.1rem, 2vw, 1.48rem); font-weight: 500; line-height: 1.45; }
+.case-description, .case-brief-note { margin-top: .7rem; max-width: 58ch; color: var(--muted); line-height: 1.6; }
+.case-brief { padding: 1rem 1.15rem; border-radius: 1rem; background-color: #29262e; }
+.case-brief-note { font-size: .9rem; }
+.case-tech, .case-links { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
+.case-tech li { padding: .25rem .48rem; border-radius: 999px; background: #39343f; color: #e6dfec; font-size: .73rem; }
+.case-link { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .25rem .75rem; border: 1px solid #514b59; border-radius: 999px; font-size: .81rem; }
+.case-link-primary { background: var(--ink); color: var(--paper); border-color: transparent; }
+.case-link:hover { background: var(--accent); color: #1d1426; }
+
+.case-flow { padding: clamp(.8rem, 2.4vw, 2rem); border: 1px solid var(--line); border-radius: 1rem; background: #222124; }
+.case-flow-head { display: flex; align-items: center; gap: .7rem; color: var(--muted); font: .72rem/1.3 var(--font-mono); }
+.case-flow-fig { padding: .29rem .48rem; border-radius: 999px; background: #453650; color: #f3dafd; }
+.case-flow-track { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 1.4rem; padding-top: .15rem; }
+.case-flow-track::before { position: absolute; inset: 1rem 11% auto; height: 1px; background: #695a78; content: ''; }
+.case-flow-track li { position: relative; display: grid; justify-items: center; gap: .27rem; min-width: 0; padding: 0 .35rem; text-align: center; }
+.case-flow-index { display: grid; place-items: center; width: 1.73rem; aspect-ratio: 1; margin-bottom: .3rem; border-radius: 50%; background: var(--accent); color: #201726; font: 500 .7rem/1 var(--font-mono); }
+.case-flow-value { font-size: clamp(.8rem, 1.5vw, 1.04rem); font-weight: 550; overflow-wrap: anywhere; }
+
+.case-reading { display: grid; grid-template-columns: minmax(11rem, .36fr) minmax(0, 1fr); gap: clamp(1.7rem, 6vw, 6rem); margin-block: clamp(3rem, 8vw, 7rem); }
+.case-outline { position: sticky; top: 6.3rem; align-self: start; }
+.case-outline > p { margin-bottom: .45rem; }
+.case-outline a { display: flex; align-items: center; min-height: 44px; color: var(--muted); font-size: .88rem; }
+.case-outline a:hover { color: var(--ink); }
+.case-chapter + .case-chapter { margin-top: clamp(2.6rem, 6vw, 5.25rem); }
+.case-chapter h2 { max-width: 23ch; margin-bottom: .75rem; font-size: clamp(1.62rem, 4vw, 3.55rem); font-weight: 500; line-height: 1.08; letter-spacing: -.057em; text-wrap: balance; }
+.case-chapter .case-label { margin-bottom: .58rem; }
+.case-chapter > p:not(.case-label), .case-chapter > ul { max-width: 65ch; color: var(--muted); line-height: 1.72; }
+.case-chapter > p + p, .case-chapter > ul { margin-top: .75rem; }
+.case-chapter > ul { padding-left: 1.2rem; list-style: disc; }
+.case-outcomes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin-top: 1rem; }
+.case-outcomes > div { display: flex; flex-direction: column; gap: .5rem; padding: .9rem; border-radius: .72rem; background: #2a262e; }
+.case-outcomes dt { order: 1; color: var(--muted); font-size: .81rem; }
+.case-outcomes dd { color: #e3c7fa; font-size: clamp(1.3rem, 2.6vw, 2.4rem); font-weight: 500; line-height: 1.05; overflow-wrap: anywhere; }
+.case-evidence { max-width: 65ch; counter-reset: evidence; }
+.case-evidence li { display: grid; grid-template-columns: 2rem 1fr; gap: .62rem; margin-top: .75rem; color: var(--muted); counter-increment: evidence; }
+.case-evidence li::before { content: 'E' counter(evidence, decimal-leading-zero); color: var(--accent); font: .72rem/1.6 var(--font-mono); }
+.case-pagination { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.case-page-link { display: grid; min-height: 64px; gap: .28rem; padding: .65rem .8rem; border-radius: .75rem; background: var(--surface); }
+.case-page-link:hover { background: #343039; }
+.case-page-link strong { font-size: .96rem; font-weight: 550; }
+.case-page-link-next { text-align: right; }
+
+@media (max-width: 800px) {
+  .case-hero, .case-reading { grid-template-columns: 1fr; }
+  .case-outline { position: static; display: flex; flex-wrap: wrap; gap: 0 .85rem; }
+  .case-outline > p { flex: 1 0 100%; }
+  .case-brief { max-width: 40rem; }
+}
+@media (max-width: 490px) {
+  .case-hero::before { width: 40vw; }
+  .case-flow-track { grid-template-columns: 1fr; gap: .75rem; }
+  .case-flow-track::before { inset: .75rem auto .75rem .88rem; width: 1px; height: auto; }
+  .case-flow-track li { grid-template-columns: 1.75rem minmax(0, 1fr); align-items: start; justify-items: start; padding: 0; text-align: left; }
+  .case-flow-index { grid-row: span 2; }
+  .case-outcomes { grid-template-columns: 1fr; }
+}
