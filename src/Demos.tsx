@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
 const files = [
   { name: 'process-scheduling.pdf', location: 'notes / operating-systems', text: 'Linux process scheduling, CPU time, and the run queue.' },
@@ -16,7 +17,6 @@ export function SearchDemo() {
 
   return (
     <div className="search-demo">
-      <div className="instrument-cap"><span><i /> mem / local search</span><span>DEMO</span></div>
       <div className="search-content">
         <p className="instrument-title">Find it again.</p>
         <label className="search-line">
@@ -48,23 +48,32 @@ const films: { title: string; genre: string; art: string; offers: readonly Offer
 
 export function FilmDemo() {
   const [offer, setOffer] = useState<OfferMode>('Stream');
+  const reduce = useReducedMotion();
   const visible = films.filter(film => film.offers.includes(offer));
 
   return (
     <div className="film-demo">
       <div className="film-controls">
-        <div className="film-caption"><span className="mono">DEMO / INDIA</span><p>How are you watching?</p></div>
+        <div className="film-caption"><p>What’s available in India?</p></div>
         <div className="offer-switch" role="group" aria-label="Availability type">
           {offerModes.map(mode => <button type="button" key={mode} aria-pressed={mode === offer} onClick={() => setOffer(mode)}>{mode}</button>)}
         </div>
       </div>
       <div className="film-strip" aria-live="polite">
-        {visible.map(film => (
-          <article key={film.title} className={`film-poster poster-${film.art}`}>
-            <div className="poster-art" aria-hidden="true"><span /><span /></div>
-            <div className="poster-label"><span className="mono">{film.genre}</span><strong>{film.title}</strong></div>
-          </article>
-        ))}
+        <AnimatePresence initial={false} mode="popLayout">
+          {visible.map(film => (
+            <motion.article key={film.title} className={`film-poster poster-${film.art}`}
+              layout={reduce ? false : 'position'}
+              initial={{ opacity: reduce ? 1 : 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduce ? 0 : .28 }}
+            >
+              <div className="poster-art" aria-hidden="true"><span /><span /></div>
+              <div className="poster-label"><span>{film.genre}</span><strong>{film.title}</strong></div>
+            </motion.article>
+          ))}
+        </AnimatePresence>
       </div>
       <p className="fixture-note">Illustrative titles and availability. This demo does not check live listings.</p>
     </div>
@@ -83,8 +92,8 @@ export function BluetoothDemo() {
   return (
     <div className="device-demo">
       <div className="device-cap">
-        <span className="mono"><i /> SIMULATED DEVICE SCAN</span>
-        <span className="mono" aria-live="polite">{connected.length} connected</span>
+        <span><i /> Simulated device scan</span>
+        <span aria-live="polite">{connected.length} connected</span>
       </div>
       <ul>
         {devices.map(device => {

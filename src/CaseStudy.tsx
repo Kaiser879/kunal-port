@@ -1,5 +1,6 @@
 import type { CaseStudy as Study } from './content/caseStudies';
 import type { Project } from './content/projects';
+import './case-study.css';
 
 type Props = {
   project: Project;
@@ -14,69 +15,73 @@ const sectionId = (label: string) =>
 export default function CaseStudy({ project, study, previous, next }: Props) {
   return (
     <article className="case-page shell" aria-labelledby="case-title">
-      <nav className="case-breadcrumb mono flex flex-wrap items-center justify-between gap-3" aria-label="Breadcrumb">
+      <nav className="case-breadcrumb" aria-label="Breadcrumb">
         <a href={`/#${project.slug}`}><span aria-hidden="true">←</span> Selected work</a>
-        <span>WORKBENCH / CASE STUDY</span>
+        <span className="case-breadcrumb-meta">WORKBENCH / CASE STUDY</span>
       </nav>
 
-      <header className="case-intro grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,.38fr)]">
-        <div>
-          <p className="mono section-label">BUILD NOTES</p>
+      <header className="case-hero">
+        <div className="case-hero-copy">
+          <p className="case-eyebrow">BUILD NOTES</p>
           <h1 id="case-title">{project.title}<span aria-hidden="true">.</span></h1>
           <p className="case-summary">{project.summary}</p>
           <p className="case-description">{project.description}</p>
         </div>
-        <aside className="case-annotation" aria-label="Project details">
-          <p className="mono section-label">ON THE BENCH</p>
-          <p>{project.implementationNote}</p>
-          <ul className="case-tech flex flex-wrap gap-2" aria-label="Technologies">
+        <aside className="case-brief" aria-label="Project details">
+          <p className="case-label">ON THE BENCH</p>
+          <p className="case-brief-note">{project.implementationNote}</p>
+          <ul className="case-tech" aria-label="Technologies">
             {project.technologies.map(technology => <li key={technology}>{technology}</li>)}
           </ul>
-          <div className="project-links flex flex-wrap gap-x-4">
-            {project.repositoryUrl && <a href={project.repositoryUrl}>Repository ↗</a>}
-            {project.demoUrl && <a href={project.demoUrl}>Live demo ↗</a>}
-            {project.devpostUrl && <a href={project.devpostUrl}>Devpost ↗</a>}
+          <div className="case-links">
+            {project.repositoryUrl && <a className="case-link case-link-primary" href={project.repositoryUrl}>Repository <span aria-hidden="true">↗</span></a>}
+            {project.demoUrl && <a className="case-link" href={project.demoUrl}>Live demo <span aria-hidden="true">↗</span></a>}
+            {project.devpostUrl && <a className="case-link" href={project.devpostUrl}>Devpost <span aria-hidden="true">↗</span></a>}
           </div>
         </aside>
       </header>
 
       <figure className="case-flow">
-        <figcaption className="mono">FIG. 01 / DOCUMENTED SIGNAL PATH</figcaption>
-        <ol className="grid sm:grid-cols-2 lg:grid-cols-4">
+        <figcaption className="case-flow-head">
+          <span className="case-flow-fig">FIG. 01</span>
+          <span className="case-flow-title">DOCUMENTED SIGNAL PATH</span>
+        </figcaption>
+        <ol className="case-flow-track">
           {study.flow.map((step, index) => (
             <li key={step.label}>
-              <p className="mono"><span>{String(index + 1).padStart(2, '0')}</span> {step.label}</p>
-              <strong>{step.value}</strong>
+              <span className="case-flow-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <span className="case-flow-label">{step.label}</span>
+              <strong className="case-flow-value">{step.value}</strong>
             </li>
           ))}
         </ol>
       </figure>
 
-      <div className="case-reading grid gap-8 lg:grid-cols-[minmax(11rem,.3fr)_minmax(0,1fr)]">
-        <nav className="case-outline self-start lg:sticky lg:top-6" aria-label="On this page">
-          <p className="mono section-label">ON THIS PAGE</p>
+      <div className="case-reading">
+        <nav className="case-outline" aria-label="On this page">
+          <p className="case-label">ON THIS PAGE</p>
           <a href="#case-challenge-title">The challenge</a>
           {study.sections.map(section => <a key={section.label} href={`#${sectionId(section.label)}`}>{section.label}</a>)}
           <a href="#case-results-title">Outcomes</a>
           <a href="#case-validation-title">Evidence log</a>
         </nav>
-        <div>
-          <section className="case-chapter" aria-labelledby="case-challenge-title">
-            <p className="mono section-label">THE CHALLENGE</p>
+        <div className="case-body">
+          <section className="case-chapter case-challenge" aria-labelledby="case-challenge-title">
+            <p className="case-label">THE CHALLENGE</p>
             <h2 id="case-challenge-title">{study.challenge.title}</h2>
             {study.challenge.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
           </section>
           {study.sections.map(section => (
             <section className="case-chapter" key={section.label} aria-labelledby={sectionId(section.label)}>
-              <p className="mono section-label">{section.label}</p>
+              <p className="case-label">{section.label}</p>
               <h2 id={sectionId(section.label)}>{section.title}</h2>
               {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
               {section.points && <ul>{section.points.map(point => <li key={point}>{point}</li>)}</ul>}
             </section>
           ))}
-          <section className="case-chapter" aria-labelledby="case-results-title">
+          <section className="case-chapter case-outcomes-section" aria-labelledby="case-results-title">
             <h2 id="case-results-title">What the build demonstrates.</h2>
-            <dl className="case-outcomes grid gap-1 sm:grid-cols-3">
+            <dl className="case-outcomes">
               {study.outcomes.map(outcome => (
                 <div key={outcome.label}>
                   <dt>{outcome.label}</dt>
@@ -85,8 +90,8 @@ export default function CaseStudy({ project, study, previous, next }: Props) {
               ))}
             </dl>
           </section>
-          <section className="case-chapter" aria-labelledby="case-validation-title">
-            <p className="mono section-label">EVIDENCE LOG</p>
+          <section className="case-chapter case-evidence-section" aria-labelledby="case-validation-title">
+            <p className="case-label">EVIDENCE LOG</p>
             <h2 id="case-validation-title">What I could verify.</h2>
             <ol className="case-evidence">
               {study.validation.map(item => <li key={item}>{item}</li>)}
@@ -95,9 +100,15 @@ export default function CaseStudy({ project, study, previous, next }: Props) {
         </div>
       </div>
 
-      <nav className="case-pagination flex flex-wrap justify-between gap-3" aria-label="Other case studies">
-        <a href={`/work/${previous.slug}/`}><span className="mono">← PREVIOUS</span>{previous.title}</a>
-        <a href={`/work/${next.slug}/`}><span className="mono">NEXT →</span>{next.title}</a>
+      <nav className="case-pagination" aria-label="Other case studies">
+        <a className="case-page-link case-page-link-prev" href={`/work/${previous.slug}/`}>
+          <span className="case-label"><span aria-hidden="true">←</span> PREVIOUS</span>
+          <strong>{previous.title}</strong>
+        </a>
+        <a className="case-page-link case-page-link-next" href={`/work/${next.slug}/`}>
+          <span className="case-label">NEXT <span aria-hidden="true">→</span></span>
+          <strong>{next.title}</strong>
+        </a>
       </nav>
     </article>
   );
