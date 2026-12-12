@@ -1,26 +1,23 @@
-const clipboard = navigator.clipboard;
+document.documentElement.classList.add('has-interactions');
 
 document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((button) => {
   const label = button.querySelector<HTMLElement>('[data-copy-label]');
   const status = button.parentElement?.querySelector<HTMLElement>('[data-copy-status]');
   const email = button.dataset.copyEmail;
-  if (!clipboard?.writeText || !label || !status || !email) return;
-  let resetTimer: number | undefined;
+  if (!label || !status || !email) return;
 
-  button.hidden = false;
   button.addEventListener('click', async () => {
     try {
-      await clipboard.writeText(email);
+      await navigator.clipboard.writeText(email);
       label.textContent = 'Copied';
       status.textContent = 'Email address copied to clipboard.';
+      window.setTimeout(() => {
+        label.textContent = 'Copy email';
+        status.textContent = '';
+      }, 1800);
     } catch {
-      label.textContent = 'Copy failed';
-      status.textContent = 'Could not copy the address. Select it to copy it manually.';
-    }
-    window.clearTimeout(resetTimer);
-    resetTimer = window.setTimeout(() => {
       label.textContent = 'Copy email';
-      status.textContent = '';
-    }, 2500);
+      status.textContent = 'Could not copy the address. Use the email link to contact Kunal.';
+    }
   });
 });
